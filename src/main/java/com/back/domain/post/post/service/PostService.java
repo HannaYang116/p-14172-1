@@ -52,4 +52,7 @@ public class PostService {
         postRepository.delete(post);
     }
 
+    public Optional<Post> findLatest() {
+        return postRepository.findFirstByOrderByIdDesc();
+    }
 }
